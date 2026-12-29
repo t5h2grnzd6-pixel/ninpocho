@@ -1,0 +1,17 @@
+# Render Blueprint: GitHubリポジトリにこのファイルを置いておくと、
+# Renderの「New + → Blueprint」で無料プラン・自動デプロイまで全部
+# 自動で設定されるもじゃ。GitHubにファイルを差し替えてCommitするたびに
+# 自動で再デプロイされて、URLはそのまま最新版になるもじゃ。
+services:
+  - type: web
+    name: mitsudomoe
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DB_PATH
+        value: /tmp/mitsudomoe.db
